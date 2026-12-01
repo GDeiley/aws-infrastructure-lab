@@ -22,13 +22,6 @@ jobs:
             - name: Check Repository
               uses: actions/checkout@v4
 
-            - name: Debug OIDC claims
-              run: |
-               curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-               "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com" \
-               | jq -r '.value' \
-               | jq -R 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson | {sub, aud}'
-
             - name: Configure AWS credentials
               uses: aws-actions/configure-aws-credentials@v4
               with:
