@@ -35,6 +35,13 @@ jobs:
               run: terraform fmt -check -recursive
               working-directory: Terraform
 
+            - name: Checkov Security Scan
+              uses: bridgecrewio/checkov-action@v12.1347.0
+              with:
+                directory: Terraform
+                framework: terraform
+                soft_fail: true
+
             - name: Terraform Networking init
               run: terraform init -backend=false
               working-directory: Terraform/networking
