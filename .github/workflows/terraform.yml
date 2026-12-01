@@ -1,0 +1,43 @@
+name: Terraform CI
+
+'on':
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+
+
+jobs:
+    terraform:
+        name: Terraform Checks
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Check Repository
+              uses: actions/checkout@v4
+
+            - name: Installs Terraform
+              uses: hashicorp/setup-terraform@v3
+
+            - name: Format Terraform
+              run: terraform fmt -check -recursive
+              working-directory: Terraform
+
+            - name: Terraform Networking init
+              run: terraform init -backend=false
+              working-directory: Terraform/networking
+
+            - name: Terraform Validate
+              run: terraform validate
+              working-directory: Terraform/networking
+
+            - name: Terraform Compute init
+              run: terraform init -backend=false
+              working-directory: Terraform/compute
+
+            - name: Terraform Compute Validate
+              run: terraform validate
+              working-directory: Terraform/compute
+
