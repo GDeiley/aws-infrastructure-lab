@@ -33,11 +33,19 @@ jobs:
               run: terraform validate
               working-directory: Terraform/networking
 
+            - name: Terraform Network Plan
+              run: terraform plan
+              working-directory: Terraform/networking
+
             - name: Terraform Compute init
               run: terraform init -backend=false
               working-directory: Terraform/compute
 
             - name: Terraform Compute Validate
               run: terraform validate
+              working-directory: Terraform/compute
+
+            - name: Terraform Compute Plan
+              run: terraform plan
               working-directory: Terraform/compute
 
